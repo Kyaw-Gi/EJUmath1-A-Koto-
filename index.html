@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EJU 数学Ⅰ 最优学习航线 & 智能打卡看板</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<!-- FontAwesome Icon库 -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- 引入自定义样式 -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50/50 min-h-screen font-sans antialiased text-slate-800">
+<!-- 全局画布：完成打卡时的五彩纸屑特效 -->
+<canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50
+hidden"></canvas>
+<!-- 顶部极简导航栏 -->
+<header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-100
+px-4 py-3 sm:px-6">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<div class="flex items-center space-x-2.5">
+<div class="w-7 h-7 bg-brand-500 rounded-lg flex items-center justify-center
+text-white shadow-sm shadow-brand-200">
+<i class="fa-solid fa-compass text-xs"></i>
+</div>
+<div>
+<h1 class="text-xs font-black tracking-tight text-slate-900 sm:text-sm">EJU 数学
+Ⅰ 最优学习航线</h1>
+<p class="text-[10px] font-medium text-slate-400">留考文科数学 · 备考进度智
+能看板</p>
+</div>
+</div>
+<div class="flex items-center space-x-2">
+<button onclick="resetAllProgress()" class="text-[10px] font-bold text-slate-400
+hover:text-red-500 bg-slate-50 hover:bg-red-50 px-2.5 py-1.5 rounded-lg border
+border-slate-200/60 transition-colors">
+<i class="fa-solid fa-rotate-right mr-1"></i>重置进度
+</button>
+</div>
+</div>
+</header>
+<!-- 主体双栏布局容器 -->
+<main class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:py-8 grid grid-cols-1 lg:grid-cols-12
+gap-6 items-start">
+<!-- 左侧：全局宏观总览面板 (Fixed/Sticky Sidebar) -->
+<aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-20">
+<!-- 总进度仪表盘 -->
+<section class="bg-white rounded-2xl p-5 border border-brand-100 shadow-sm
+relative overflow-hidden">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-brand-50 rounded-full opacity-40
+pointer-events-none"></div>
+<h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 flex
+items-center">
+<i class="fa-solid fa-chart-pie mr-1.5 text-brand-500"></i>大航海总进度
+</h2>
+<div class="flex items-baseline space-x-1.5 mb-2">
+<span id="global-percentage" class="text-3xl font-black text-slate-900
+tracking-tight">0%</span>
+<span class="text-[11px] font-bold text-slate-400">已解锁航线</span>
+</div>
+<!-- 进度条 -->
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-4">
+<div id="global-progress-bar" class="bg-brand-500 h-2 rounded-full transition-all
+duration-500" style="width: 0%"></div>
+</div>
+<!-- 数据微报 -->
+<div class="grid grid-cols-2 gap-3 text-center border-t border-slate-50 pt-3">
+<div class="bg-slate-50/50 p-2 rounded-xl border border-slate-100">
+<div id="stat-completed" class="text-sm font-bold text-slate-800">0</div>
+<div class="text-[10px] text-slate-400 font-medium">已攻克考点</div>
+</div>
+<div class="bg-slate-50/50 p-2 rounded-xl border border-slate-100">
+<div id="stat-total" class="text-sm font-bold text-slate-800">37</div>
+<div class="text-[10px] text-slate-400 font-medium">总核心指标</div>
+</div>
+</div>
+</section>
+<!-- 航向快速锚定链接 (Quick Links Navigation) -->
+<nav class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+<h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 flex
+items-center">
+<i class="fa-solid fa-map-signs mr-1.5 text-slate-400"></i>航线快速定位
+</h3>
+<div id="quick-links" class="grid grid-cols-2 gap-2">
+<!-- JavaScript 动态渲染生成按钮 -->
+</div>
+</nav>
+</aside>
+<!-- 右侧：核心主干路线图 (Roadmap Column) -->
+<section id="roadmap-container" class="lg:col-span-8 space-y-6">
+<!-- JavaScript 动态注入生成7大阶段卡片 -->
+</section>
+</main>
+<!-- 页脚说明 -->
+<footer class="max-w-7xl mx-auto px-4 py-8 text-center text-[11px] text-slate-400 border-t
+border-slate-100 mt-12">
+<p>© 2026 EJU 最优学习航线 · 合理规划是斩获高分的唯一捷径</p>
+</footer>
+<!-- 引入自定义逻辑脚本 -->
+<script src="script.js"></script>
+</body>
+</html>
